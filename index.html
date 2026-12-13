@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e3d6be">
+    <title>云南古驿道文学地图</title>
+    <link rel="stylesheet" href="fonts/atlas-song.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="atlas-data.js"></script>
+    <script defer src="map.js"></script>
+    <script defer src="atlas.js"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="identity">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+            <h1>云南古驿道<span>文学地图</span></h1>
+        </div>
+        <div class="mast-actions">
+            <div class="edition-switch" role="group" aria-label="底图样式">
+                <button type="button" data-basemap="atlas" aria-pressed="false">图志</button>
+                <button type="button" data-basemap="satellite" aria-pressed="true">影像</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+        <aside class="catalog" aria-label="地点索引">
+            <div class="catalog-controls">
+                <div class="catalog-heading">
+                    <h2>驿路索引</h2>
+                    <span class="catalog-tally" id="recordCount"></span>
+                </div>
+                <div class="catalog-stats">
+                    <span id="storyCount"></span><span id="routeCount"></span>
+                </div>
+                <label class="search-box">
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <input id="search" type="search" placeholder="搜索驿站、地名或古籍" aria-label="搜索驿站、地名或古籍" autocomplete="off">
+                </label>
+                <div class="filters" id="filters" role="group" aria-label="筛选地点">
+                    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+                    <button type="button" data-filter="story" aria-pressed="false">史话</button>
+                    <button type="button" data-filter="sheet" aria-pressed="false">古今对照</button>
+                </div>
+                <div class="index-label"><span class="visually-hidden" id="resultCount" role="status"></span><button type="button" id="clearRoute" hidden>清除线路筛选 ×</button></div>
+            </div>
+            <ul class="results" id="results" aria-label="搜索结果"></ul>
+        </aside>
+
+        <section class="map-panel" id="mapPanel" aria-label="云南古驿道地图">
+            <div class="map-stage" id="mapStage">
+                <canvas id="mapCanvas" tabindex="0" aria-label="云南省地图。方向键平移，加号和减号缩放。使用驿路索引选择地点。"></canvas>
+                <div class="map-title" aria-hidden="true">
+                    <span class="survey-mark"><i></i><i></i><i></i><b></b></span>
+                    <div>云南省域<small>历史驿道示意</small></div>
+                </div>
+                <div class="map-nav">
+                    <div class="compass" aria-hidden="true"><span>北</span><b>▲</b></div>
+                    <div class="zoom-controls" role="group" aria-label="地图控制">
+                        <button type="button" id="zoomIn" title="放大" aria-label="放大">+</button>
+                        <button type="button" id="zoomOut" title="缩小" aria-label="缩小">−</button>
+                    </div>
+                </div>
+                <div class="map-tooltip" id="mapTooltip" hidden></div>
+                <div class="map-footer">
+                    <div>
+                        <div class="route-context" id="routeContext" hidden></div>
+                        <div class="legend" id="routeLegend" role="group" aria-label="按线路筛选"></div>
+                        <div class="map-source"><span id="tileStatus" role="status"></span><span id="attribution"></span></div>
+                    </div>
+                    <div class="scale" id="scale" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <aside class="detail" id="detail" aria-label="地点详情" hidden>
+                <div class="detail-header" id="detailHeader"></div>
+                <div class="detail-tabs" id="detailTabs" role="group" aria-label="详情分类"></div>
+                <div class="detail-content" id="detailContent"></div>
+            </aside>
+        </section>
+    </main>
+
+</body>
+</html>
